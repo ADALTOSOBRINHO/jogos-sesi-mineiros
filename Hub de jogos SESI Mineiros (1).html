@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hub de jogos SESI Mineiros</title>
+<style>
+:root{--bg:#f3f2fa;--fg:#1b1a2e;--card:#fff;--mut:#66647f;--bd:#dedcf0;--ac:#7c3aed;--ac2:#ec4899;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0e1a;--fg:#f1f0fb;--card:#1a1930;--mut:#9f9cc0;--bd:#2d2b4a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0e1a;--fg:#f1f0fb;--card:#1a1930;--mut:#9f9cc0;--bd:#2d2b4a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.hero{padding:28px 16px 20px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;text-align:center}
+.hero h1{margin:0;font-size:clamp(1.6rem,5vw,2.4rem);letter-spacing:.02em}.hero p{margin:6px 0 18px;opacity:.9}
+.bar{display:flex;gap:10px;max-width:760px;margin:0 auto;position:relative}
+.bar input{flex:1;min-width:0;padding:13px 16px;border-radius:12px;border:0;font-size:1rem;background:#fff;color:#1b1a2e;outline:none}
+.bar button.f{padding:0 18px;border:0;border-radius:12px;background:#1b1a2e;color:#fff;font-size:.95rem;cursor:pointer;white-space:nowrap}
+.pan{display:none;max-width:760px;margin:12px auto 0;padding:12px;border-radius:12px;background:var(--card);color:var(--fg);flex-wrap:wrap;gap:8px;justify-content:center}
+.pan.open{display:flex}
+.stk{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;padding:12px 16px;background:linear-gradient(90deg,var(--ac),var(--ac2));box-shadow:0 4px 14px rgba(0,0,0,.25)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--ac)}
+.pan{max-height:55vh;overflow:auto}
+.hero{padding-bottom:16px}.hero p{margin-bottom:0}
+.chip{border:1px solid var(--bd);background:transparent;color:var(--fg);padding:7px 13px;border-radius:999px;cursor:pointer;font-size:.85rem}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+main{max-width:1200px;margin:0 auto;padding:8px 16px 48px}
+.st{color:var(--mut);font-size:.9rem;margin:16px 0 0}
+h2{font-size:1.2rem;margin:26px 0 12px}h2 small{color:var(--mut);font-weight:400}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+a.c{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+a.c:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(124,58,237,.25)}
+.t{height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:8px}
+.t b{font-size:2.6rem;line-height:1}.t span{font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-top:6px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.i{padding:10px 12px 12px}.i h3{margin:0;font-size:.92rem}.i p{margin:3px 0 8px;font-size:.78rem;color:var(--mut)}
+.i em{font-style:normal;font-size:.78rem;font-weight:700;color:#fff;background:var(--ac);padding:4px 12px;border-radius:999px}
+.emp{text-align:center;color:var(--mut);padding:48px 0}
+body::after{content:"";position:fixed;inset:-50%;z-index:-1;pointer-events:none;background:url('data:image/jpeg;base64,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') repeat;background-size:120px 120px;transform:rotate(45deg);filter:blur(3px);opacity:.18}
+</style></head><body>
+<div class="hero"><h1>🎮 Hub de jogos SESI Mineiros</h1><p id="n"></p></div>
+<div class="stk"><div class="bar"><input id="q" type="search" placeholder="🔍 Pesquisar por nome do autor ou nome do jogo..." autocomplete="off"><button class="f" id="fb">⚙️ Estilos</button></div>
+<div class="pan" id="pan"></div></div>
+<main><p class="st" id="st"></p><div id="out"></div></main>
+<script>
+var C=[["run","🏃","Corrida e Arcade"],["hor","👻","Terror e Sobrevivência"],["mys","🕵️","Mistério e Dedução"],["quiz","🧠","Quiz e Conhecimento"],["fut","⚽","Futebol"],["bat","⚔️","Batalha e Ação"],["flag","🚩","Bandeira e Estratégia"],["adv","🗺️","Aventura e Fantasia"],["sim","🐮","Simulação e Estilo"]];
+var D=[
+["run","🏃","Corra, salte, não caia.","Sofia Espindola Marafon","super-sprint-clash.base44.app/"],
+["run","🏁","Super Corredores","Julia Lima Silva","super-sprint-clash.base44.app"],
+["run","🤝","Ultimate 2P Obby Race","Luiz Filipe da Silva Tiburcio","canva.link/2cecgahuuerl65v"],
+["run","🎉","Chame os amigos e cruze a chegada","Manuella Rodrigues Sobrinho","manuellasobrinho12345.base44.app/"],
+["run","💨","Escape Race","Heloiza Souza Silva","canva.link/ewyl1i7zs8vz72u"],
+["run","🏓","Neon Pong","Heitor Batista Teodoro","neon-rally-arena.lovable.app/"],
+["run","🦊","Fox Escape Math","Catherine Belcaro Vilela","fox-math-run.base44.app/"],
+["run","⛓️","Fuga da Prisão dos Doramas","Maria Eduarda Sena Silva","pixel-perfect-replay-72581.lovable.app/"],
+["run","🌀","Scape Labirint","Miguel Mariano Brito Vilela","mmbv.lovable.app/"],
+["hor","🏚️","The Haunted Mansion","Manuela Cristina Palhares Ribeiro","manuela-mansion.lovable.app"],
+["hor","🕯️","Ala Esquecida","Guilherme Prado Morais","horror-play.lovable.app/"],
+["hor","🤫","Não faça barulho","Emily Vitória Fontoura","naofacabarulho.base44.app/"],
+["hor","🌙","A Mansão da Meia-Noite","Mariah Xavier de Assis","hola-sunny-sidekick.lovable.app"],
+["hor","🕸️","A Mansão Sombria","Enzo Gabriel Fernandes Silva","twenty-six-midnight-mystery.lovable.app/"],
+["hor","😱","Corredor do Medo","Maria Cecilia Fernandes Borges","corredor-do-medo.lovable.app/"],
+["hor","🧸","Poppy Playtime","Benjamin Pereira França","poppy-playtim3.lovable.app/"],
+["hor","🗝️","Backrooms das 6 Chaves","Edmar da Silva Santos Júnior","six-keys-shifting-maze.lovable.app"],
+["hor","🧟","Apocalipse: Cidade Abandonada","Edmar da Silva Santos Júnior","apocalipse-zumbi-edmar.my.canva.site/"],
+["hor","🌲","Entre na floresta. Coma, cresça e sobreviva.","Sophia Cardoso Pereira Silva","magic-forest-realm.base44.app"],
+["mys","🔍","Mistério dos Enigmas","Emanuelle Teixeira dos Santos","riddle-rally-room.lovable.app"],
+["mys","🌃","Cidade Dorme (Beatriz)","Beatriz Teodoro Martins","cidade-dorme-social-deduction.lovable.app/"],
+["mys","🌃","Cidade Dorme (Luiza)","Luiza Santos Silva","cidade-dorme-luiza.lovable.app"],
+["mys","🧩","Mente Oculta","Alice Sousa Viana","segredo-sob-suspeita.lovable.app/"],
+["mys","📂","Caso Aberto","Ana Julia Oliveira Machado","terrordacasadameia-noite.lovable.app/"],
+["quiz","🗺️","Encontre o Tesouro","Emanuela Sousa Ferreira","treasure-trivia-tournament.lovable.app"],
+["quiz","❓","Quem é?","Pedro Lucas Oliveira Barros","game-quiz.lovable.app/"],
+["quiz","🔤","Jogo da Forca","Melissa Ten Caten Santos","forca-hidden-word.lovable.app/"],
+["quiz","📚","Corrida do Saber","Evelyn Cunha Campos","corridadeconhecimentosgeraisl.lovable.app"],
+["quiz","💡","Corrida Pensante","Luiz Flavio Araujo de Oliviera","corrida-pensante.lovable.app"],
+["quiz","🎵","Complete a Música - Matheus & Kauan","Maria Eduarda Sena Silva","hummingbird-1p563g.my.canva.site/"],
+["quiz","⚡","Pense rápido. Jogue junto. Vença.","Ana Cecília Ramos Soares","xn--pense-rpido-jogue-junto-venaukc4r.my.canva.site/"],
+["quiz","✋","STOP Master","Ana Cecília Ramos Soares","arrogant-stop-master-play.base44.app/"],
+["quiz","🎌","Anime Battle Quiz","Miguel Morais Machado","anime-battle-quiz.my.canva.site/"],
+["fut","⚽","Quem sabe mais sobre futebol?","Arthur Brito Rodrigues","quiz-futebol-2--0ra1m35z.preview.emergentagent.com/?utm_source=share"],
+["fut","🏟️","Mentes das Quatro Linhas","Davi Luiz de Souza Oliviera Branda","quiz-da-bola--5kumwc0p.preview.emergentagent.com/?utm_source=share"],
+["fut","🏆","PedroQuizCampeão","Pedro Pereira Cabral","cabralquizchampionsfutebolbrasileiro.lovable.app"],
+["fut","🥅","Quem vai bater?","Alan Souza","jogo-de-futebol-cobrancas-de-penalti.lovable.app/"],
+["bat","💥","CHAOS BREAKER","Edson Vinicius Melo dos Santos","chaos-breaker-one.lovable.app/"],
+["bat","🦍","Caça ao Titã Bestial","Felipe Giachero Stefani Nunes","felipe9anobeast-titan-huntcolossaldelux.lovable.app/"],
+["bat","🥷","Shōnen Arena","Matheus Henrique Sousa Guimaraes","anime-arcana-arena.lovable.app/"],
+["bat","🥊","Briga na Arena","Luis Miguel Rodrigues Gomes","foralula.lovable.app/"],
+["bat","🌪️","CHAOS ARENA","Luiz Filipe da Silva Tiburcio","arena-do-caos.lovable.app"],
+["bat","🛡️","Battle Force Royale","Alexia Alves dos Reis","bettle-force-royale.my.canva.site/"],
+["bat","🎈","Balloon Battle","Mariana Coelho de Oliveira","canva.link/5h2j7ukcnxmq8yw"],
+["bat","🎯","Guerras de Atiradores de Elite","Juan Miguel Resende Sousa","joguinhodesniperlegal.lovable.app"],
+["bat","🗡️","Robô Espadinha","Edmar da Silva Santos Júnior","jogo-ultra-de-espadinhas.lovable.app"],
+["flag","🏴","Atrapa la Bandera","Gustavo Junio de Rezende Batista","neon-flag-frenzy.lovable.app/"],
+["flag","⚑","Guerra de Bandeiras","Miguel Rodrigues Almeida Sousa","forge-the-flagfront.lovable.app/"],
+["flag","🚩","Rouba Bandeira","Yasmin Carrijo Pedrozo","canva.link/13oiykpgu31ni9g"],
+["flag","🧠","Estratégia para Dois: Synapse","Luiz Filipe da Silva Tiburcio","canva.link/tlpn95lsad4rwzr"],
+["flag","👑","Reino Supremo","João Pedro Rezende Alves","guerra16.lovable.app/"],
+["adv","✨","As Crônicas da Última Luz","Calebe Queiroz da Silva","ascronicasdaultimaluz.lovable.app/"],
+["adv","⭐","Sob as Estrelas","Maria Alyce Santana Borges","sobasestrelas-mey.lovable.app/"],
+["adv","🏰","Uma Grande Aventura: O Segredo dos 7 Reinos","Beatriz Teodoro Martins","agrandeaventura.base44.app/"],
+["adv","⚔️","Pixel Dungeon","Rubens Mariano Oliveira Araujo","dangeons.lovable.app/"],
+["adv","🔮","Lendas dos Reinos Mágicos","Vitória Vilela Resende Tavares","pixel-reference-web-maker.lovable.app"],
+["adv","🎨","Reino Toon","Ana Julia Dias Portilho","ana-toow.lovable.app/"],
+["adv","🦖","Operação Rex","Yasmin Carrijo Pedrozo","yasmin.base44.app/"],
+["adv","🧱","Mundo de Blocos","Joao Emanuel Vilela Souza","panda-hhvms2.my.canva.site/jotacraft"],
+["adv","💗","Doki Doki Clube","João Miguel Soares Piesanti","doki-doki-slap.lovable.app/"],
+["adv","🌱","PixelSprout","Luiz Gustavo de Freitas Signor","pixelsproutgames.lovable.app/"],
+["sim","🐶","Cuida do Pet","Layla Cristina Alves Gomes","seven-day-pet-scramble.lovable.app"],
+["sim","🐮","Vaquinhas Gananciosas","Tiago Ferreira Medeiros","vaquinhas-gananciosas.lovable.app/"],
+["sim","🚜","Fazenda Automatizada","Ana Lígia Barbosa Cruvinel","fazenda-simulacao.lovable.app/"],
+["sim","🌾","Domine a plantação antes do vizinho.","Joao Pedro Ribeiro Vilela","joao-tractor-clash-zone.base44.app/"],
+["sim","🍳","Comande a cozinha antes do alarme.","Ana Beatriz Ribeiro Gonçalves Marques","cozinha-frutty-cookie.base44.app/"],
+["sim","🎀","Desfile Rosinha","Marianne Rodrigues Bacaroli","fairy-runway-rivals.lovable.app/"],
+["sim","👗","Brilhe na passarela","Geovanna Cabral de Oliveira","dressup-vote-show.lovable.app/"],
+["adv","💎","Caça ao Tesouro Multiplayer","Emily Vitória Fontoura","canva.link/xef155uiyemf9iw"],
+["quiz","🌍","Quiz Terra Viva","Manuela Cristina Palhares e Emanuelle Teixeira dos Santos","earth-smart-challenge.lovable.app/"],
+["flag","🧮","Raciocínio rápido. Território conquistado.","Miguel Mariano Brito Vilela e Sofia Espindola Marafon","mathbattle-z7dryqun.manus.space/"],
+["fut","🎨","Futebol das Cores","Grazielle Barbosa Machado, Maria Eduarda Viana Soares, Maria Eduarda Carvalho, Clara Antônia Silva Araujo e Lara Avertano Rodrigues","sesifutibolzinho.lovable.app/"],
+["quiz","🇬🇧","Desafio de Inglês","Aryadne Vieira de Freitas, Valentina Ten Caten Santos, Rafael Novais Vilela e Helena Leite de Moraes","english-challenge-duel.lovable.app/"],
+["quiz","🟨","Missão do Material Dourado","Layne Resende de Moraes, Sophia Alves Goulart, Barbara Araujo Machado e Rafaela Nogueira Carafini","materialdourado2ano.lovable.app/"],
+["quiz","🔢","NUMBER FIGHT","Layne Resende de Moraes, Sophia Alves Goulart, Barbara Araujo Machado e Rafaela Nogueira Carafini","numberfight.lovable.app/"],
+["quiz","✨","Acumule Aura respondendo certo.","Otávio Nunes Figueiredo, Davi Teixeira Tardelli, Joao Emanuel Aparecido, Joao Victor Batista Cabral e Bruno Cardoso Moura","aura-kahoot.preview.emergentagent.com/"],
+["sim","🍲","Desafio das Receitas","Anna Luiza Dias Rodrigues, Cecilia Rodrigues de Moura, Giovana Borges Soares e Sophie Balz Rimolo","desafios-de-receitas.lovable.app/"],
+["quiz","🐛","Bichinhos da Soma","Carlos Eduardo Martins, Pedro Emanuel Carrijo Pio, Miguel Sousa Ferreira e Pedro Otávio da Costa Stival","bichinosdasoma.lovable.app/"]
+];
+
+function h(s){var x=0;for(var i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))%360;return x}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function nz(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+var sel={};
+function draw(){
+ var q=nz(document.getElementById("q").value.trim()),any=Object.keys(sel).length,o="",tot=0;
+ C.forEach(function(c){
+  if(any&&!sel[c[0]])return;
+  var L=D.filter(function(d){return d[0]==c[0]&&(!q||nz(d[2]).indexOf(q)>-1||nz(d[3]).indexOf(q)>-1)});
+  if(!L.length)return;tot+=L.length;
+  o+="<h2>"+c[1]+" "+c[2]+" <small>("+L.length+")</small></h2><div class='g'>";
+  L.forEach(function(d){var a=h(d[2]);
+   o+="<a class='c' target='_blank' rel='noopener' href='https://"+d[4]+"'><div class='t' style='background:linear-gradient(135deg,hsl("+a+",70%,52%),hsl("+((a+50)%360)+",70%,32%))'><b>"+d[1]+"</b><span>"+esc(d[2].length>34?d[2].slice(0,32)+"…":d[2])+"</span></div><div class='i'><h3>"+esc(d[2])+"</h3><p>por "+esc(d[3])+"</p><em>▶ Jogar</em></div></a>"});
+  o+="</div>"});
+ document.getElementById("out").innerHTML=tot?o:"<div class='emp'>😕 Nenhum jogo encontrado. Tente outro nome ou limpe os filtros.</div>";
+ document.getElementById("st").textContent=tot+" jogo(s) exibido(s)";
+ var ch="<button class='chip"+(any?"":" on")+"' data-c='all'>Todos</button>";
+ C.forEach(function(c){ch+="<button class='chip"+(sel[c[0]]?" on":"")+"' data-c='"+c[0]+"'>"+c[1]+" "+c[2]+"</button>"});
+ document.getElementById("pan").innerHTML=ch;
+ document.getElementById("fb").textContent="⚙️ Estilos"+(any?" ("+any+")":"");
+}
+document.getElementById("pan").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var k=b.dataset.c;if(k=="all")sel={};else if(sel[k])delete sel[k];else sel[k]=1;draw()});
+document.getElementById("fb").addEventListener("click",function(){document.getElementById("pan").classList.toggle("open")});
+document.getElementById("q").addEventListener("input",draw);
+document.getElementById("n").textContent=D.length+" jogos criados pelos alunos em "+C.length+" estilos";
+draw();
+</script></body></html>
