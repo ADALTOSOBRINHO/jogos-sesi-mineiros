@@ -307,7 +307,7 @@
             ["natal", "🎄", "HEITOR SANTOS OLIVEIRA", "HEITOR SANTOS OLIVEIRA", "puffin-nqhknn.my.canva.site/"],
             ["natal", "🎄", "SOPHIA VICTORIA ARAUJO LIMA", "SOPHIA VICTORIA ARAUJO LIMA", "pilandok-gg7r21.my.canva.site/"],
             ["natal", "🎄", "ALICIA MANUELLA RODRIGUES MALTA", "ALICIA MANUELLA RODRIGUES MALTA", "clownfish-0lj5c8.my.canva.site/"],
-            ["natal", "🎄", "JOAO LUIZ DE RESENDE OLIVEIRA BRANDAO", "JOAO LUIZ DE RESENDE OLIVEIRA BRANDAO", " emu-ftjfr8.my.canva.site/"],
+            ["natal", "🎄", "JOAO LUIZ DE RESENDE OLIVEIRA BRANDAO", "JOAO LUIZ DE RESENDE OLIVEIRA BRANDAO", "emu-ftjfr8.my.canva.site/"],
             ["natal", "🎄", "JULIA RAMOS NASCIMENTO", "JULIA RAMOS NASCIMENTO", "pelican-r5z3vg.my.canva.site/"],
             ["natal", "🎄", "PEDRO DOS REIS CARRIJO", "PEDRO DOS REIS CARRIJO", "jogo-do-pedro.my.canva.site/"],
             ["natal", "🎄", "OTTAVIO GOULART CABRAL FERREIRA", "OTTAVIO GOULART CABRAL FERREIRA", "canva.link/xun6rkigef1jz9p"],
@@ -436,7 +436,14 @@
         ];
 
         function h(s) {var x = 0; for (var i = 0; i < s.length; i++)x = (x * 31 + s.charCodeAt(i)) % 360; return x}
-        function esc(s) {return s.replace(/&/g, "&amp;").replace(/</g, "&lt;")}
+        function esc(s) {
+            return String(s)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+        }
         function nz(s) {return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")}
         var sel = {};
         function draw() {
